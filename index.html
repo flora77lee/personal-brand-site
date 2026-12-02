@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>자기류 워크숍</title>
+<meta name="description" content="퍼스널 브랜드를 이해하고, 자기류 5단계 워크숍으로 나만의 Personal Brand House를 만들어 내려받는 곳. 책 『자기류』의 동반 실습 공간.">
+<meta property="og:title" content="자기류 워크숍">
+<meta property="og:description" content="내 인생이 영화라면, 어떤 주인공으로 어떤 서사를 쓰고 싶은가? 나만의 Personal Brand House를 만들어 보세요.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* Layout: 한 장의 긴 여정 — 이해 → 연결 → 사례 → 워크숍 → 결과. 본문 1040px, 결과는 '집' 모양으로 쌓인 Brand House */
+:root{
+  --bg:#F5F6FA; --surface:#FFFFFF; --ink:#1B1F3A; --muted:#5A6080; --line:#DDE0EB;
+  --accent:#3B3DC8; --accent-ink:#FFFFFF; --accent-soft:#ECECFB; --star:#B8862A; --star-soft:#F7EFDD;
+  --f-display:"Hahmlet","Nanum Myeongjo",Georgia,serif;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --radius:10px;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1122; --surface:#181B33; --ink:#ECEDF7; --muted:#A3A8C6; --line:#2B2F4E;
+  --accent:#9092FF; --accent-ink:#0F1122; --accent-soft:#23264A; --star:#E2B85A; --star-soft:#2E2818; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1122; --surface:#181B33; --ink:#ECEDF7; --muted:#A3A8C6; --line:#2B2F4E;
+  --accent:#9092FF; --accent-ink:#0F1122; --accent-soft:#23264A; --star:#E2B85A; --star-soft:#2E2818; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.3;margin:0}
+h2{font-size:clamp(26px,4vw,34px);font-weight:700}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lead{color:var(--muted);max-width:62ch}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+nav.top .wrap{display:flex;align-items:center;gap:20px;padding:12px max(16px,env(safe-area-inset-left,0px));flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:700;font-size:18px;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--star);box-shadow:0 0 0 4px var(--star-soft)}
+nav.top a{color:var(--muted);text-decoration:none;font-size:14px}
+nav.top a:hover{color:var(--ink)}
+
+section{padding-block:72px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.stack{display:flex;flex-direction:column;gap:20px}
+
+/* hero */
+.hero{padding-block:88px 72px}
+.hero h1{font-size:clamp(32px,5.4vw,54px);font-weight:700;max-width:18ch}
+.hero .def{margin-top:28px;font-family:var(--f-display);font-size:clamp(18px,2.4vw,22px);max-width:40ch;border-left:3px solid var(--star);padding-left:18px}
+.hero .def b{color:var(--accent);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 20px;border-radius:999px;font-weight:500;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:default}
+.note{font-size:13px;color:var(--muted)}
+
+/* understand */
+.dict{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:16px}
+.dict .word{font-family:var(--f-display);font-size:28px;font-weight:700}
+.dict .word small{font-family:var(--f-body);font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
+.dict ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.dict .src{font-size:12px;color:var(--muted);margin-left:6px}
+.turn{font-family:var(--f-display);font-size:20px;max-width:46ch}
+.evo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.evo > div{padding:20px;border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;min-width:0;position:relative}
+.evo > div:last-child{border-right:0;background:var(--accent-soft)}
+.evo .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.evo b{font-family:var(--f-display);font-size:20px}
+.evo .ask{font-size:14px;color:var(--accent);font-weight:600}
+.evo p{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.evo{grid-template-columns:1fr 1fr}.evo > div:nth-child(2){border-right:0}.evo > div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:460px){.evo{grid-template-columns:1fr}.evo > div{border-right:0;border-bottom:1px solid var(--line)}.evo > div:last-child{border-bottom:0}}
+.layers{display:grid;gap:8px;max-width:760px}
+.layer{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.layer:first-child{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.layer:first-child .lname small{color:var(--accent-ink);opacity:.8}
+.layer:last-child{background:var(--star-soft);border-color:color-mix(in srgb,var(--star) 40%,transparent)}
+.layer .lname{font-family:var(--f-display);font-weight:600;font-size:17px;display:grid}
+.layer .lname small{font-family:var(--f-body);font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.04em}
+.layer .lq{font-size:15px}
+@media (max-width:560px){.layer{grid-template-columns:1fr;gap:4px}}
+.map-wrap{overflow-x:auto}
+table.map{border-collapse:collapse;width:100%;min-width:520px;max-width:760px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table.map th,table.map td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+table.map thead th{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:600;background:var(--bg)}
+table.map tr:last-child td{border-bottom:0}
+table.map td:first-child{color:var(--muted)}
+table.map td:last-child{font-weight:500}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid2,.grid4{grid-template-columns:1fr}}
+.tile{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:6px;min-width:0}
+.tile .k{font-family:var(--f-display);font-weight:600;font-size:18px}
+.tile .q{color:var(--muted);font-size:14px}
+.tile .tag{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.04em}
+.verbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.verbs div{padding:22px;border-right:1px solid var(--line);min-width:0}
+.verbs div:last-child{border-right:0}
+.verbs b{font-family:var(--f-display);font-size:22px;display:block;margin-bottom:6px}
+@media (max-width:640px){.verbs{grid-template-columns:1fr}.verbs div{border-right:0;border-bottom:1px solid var(--line)}.verbs div:last-child{border-bottom:0}}
+.cycle{font-size:14px;color:var(--muted)}
+.notlist{display:flex;flex-wrap:wrap;gap:8px}
+.notlist span{font-size:14px;padding:4px 12px;border:1px dashed var(--line);border-radius:999px;color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 60%,transparent)}
+.checks{margin:0;padding-left:22px;display:grid;gap:4px}
+
+/* case */
+.case-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.case-panel{display:grid;gap:20px;min-width:0}
+.case-intro{font-family:var(--f-display);font-size:19px;max-width:52ch}
+.timeline{overflow-x:auto;padding-bottom:6px}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:0;position:relative;min-width:860px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:11px;height:1px;background:var(--line)}
+.tl div{position:relative;padding:32px 16px 0 0}
+.tl div::before{content:"";position:absolute;top:5px;left:0;width:13px;height:13px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.tl div:last-child::before{background:var(--star);border-color:var(--star);box-shadow:0 0 0 5px var(--star-soft)}
+.tl .v{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl b{display:block;font-family:var(--f-display);font-size:16px;margin:2px 0 6px}
+.tl p{font-size:14px;color:var(--muted)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.quotes figure{margin:0;padding:14px 16px;border-left:3px solid var(--star);background:var(--surface);border-radius:0 8px 8px 0;display:grid;gap:6px;min-width:0}
+.quotes .qt{font-family:var(--f-display);font-size:16px}
+.quotes figcaption{font-size:12px;color:var(--muted)}
+.case-note{font-size:13px;color:var(--muted)}
+.src-list{margin:0;padding-left:18px;font-size:13px;color:var(--muted);display:grid;gap:2px}
+.src-list a{color:var(--muted)}
+
+/* brand house */
+.house{display:grid;gap:10px;max-width:760px;margin:0 auto;width:100%}
+.roof{position:relative;text-align:center;padding:44px 32px 26px;background:var(--accent);color:var(--accent-ink);
+  clip-path:polygon(50% 0,100% 34%,100% 100%,0 100%,0 34%)}
+.roof .lbl{color:var(--accent-ink);opacity:.8}
+.roof .txt{font-family:var(--f-display);font-size:clamp(17px,2.4vw,21px);font-weight:600;margin-top:6px}
+.floor{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 22px;display:grid;gap:6px}
+.lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.floor .txt{font-family:var(--f-display);font-size:18px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.pillar{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0}
+.pillar b{font-family:var(--f-display);display:block;font-size:16px;margin-bottom:4px}
+.pillar p{font-size:13px;color:var(--muted)}
+.base{background:var(--star-soft);border:1px solid color-mix(in srgb,var(--star) 40%,transparent);border-radius:6px;padding:18px 22px;display:grid;gap:8px}
+.base .lbl{color:var(--star)}
+.base .txt{font-family:var(--f-display);font-size:18px}
+.kw{display:flex;flex-wrap:wrap;gap:8px}
+.kw span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+[contenteditable]{border-radius:4px;outline:none}
+[contenteditable]:hover{box-shadow:0 0 0 1px var(--line)}
+[contenteditable]:focus{box-shadow:0 0 0 2px var(--accent)}
+.manifesto{max-width:760px;margin:0 auto;width:100%;font-family:var(--f-display);font-size:18px;line-height:2;padding:28px 32px;border-left:3px solid var(--star);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;white-space:pre-line}
+
+/* workshop */
+.ws{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:820px){.ws{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px;position:sticky;top:76px}
+@media (max-width:820px){.steps{position:static;grid-template-columns:repeat(5,minmax(0,1fr))}.steps .sname{display:none}}
+.steps button{width:100%;text-align:left;background:none;border:0;border-left:2px solid var(--line);padding:8px 12px;color:var(--muted);display:grid;gap:2px}
+.steps button .snum{font-size:12px;font-variant-numeric:tabular-nums}
+.steps button.on{border-color:var(--accent);color:var(--ink)}
+.steps button.done .snum::after{content:" ✓";color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:22px;min-width:0}
+.panel .why{color:var(--muted);font-size:15px}
+.field{display:grid;gap:8px}
+.field label{font-weight:600}
+.field textarea,.alt textarea{width:100%;min-height:96px;resize:vertical;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.6}
+.field textarea:focus,.alt textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.navrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ctx{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px}
+.ctx .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ctx .row > span{font-size:14px;color:var(--muted);min-width:92px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:14px}
+.chip small{font-size:12px;opacity:.75;margin-left:4px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.banner{background:var(--star-soft);border:1px solid color-mix(in srgb,var(--star) 40%,transparent);border-radius:var(--radius);padding:14px 18px;font-size:14px;margin-bottom:20px}
+.status{font-size:14px;color:var(--muted);min-height:1.7em}
+.alt{display:grid;gap:12px;border-top:1px dashed var(--line);padding-top:20px}
+.alt ol{margin:0;padding-left:20px;font-size:14px;color:var(--muted);display:grid;gap:2px}
+.alt textarea[readonly]{min-height:140px;font-size:13px;color:var(--muted)}
+.resulthead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ver{font-family:var(--f-display);font-size:14px;border:1px solid var(--star);color:var(--star);padding:2px 10px;border-radius:999px;font-variant-numeric:tabular-nums;vertical-align:middle;margin-left:8px}
+.sample-tag{font-size:12px;background:var(--star-soft);color:var(--star);padding:2px 10px;border-radius:999px;font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+footer{padding-block:40px 64px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>자기류</div>
+  <a href="#understand">브랜드란</a><a href="#personal">퍼스널 브랜드</a><a href="#case">사례</a><a href="#workshop">워크숍</a><a href="#result">나의 Brand House</a>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Personal Brand Workshop</div>
+    <h1 style="margin-top:14px">내 인생이 영화라면, 어떤 주인공으로 어떤 서사를 쓰고 싶은가?</h1>
+    <p class="def">본질은 <b>발견</b>하는 것이고, 브랜드는 그 본질을 <b>살아낸 결과</b> 사람들 마음에 남는 <b>가치</b>다.</p>
+    <div class="cta">
+      <a class="btn primary" href="#workshop">워크숍 시작하기</a>
+      <button class="btn" id="importTop" type="button">이전 버전 불러오기</button>
+    </div>
+  </header>
+
+  <section id="understand" class="stack">
+    <div class="eyebrow">01 · 이해하기</div>
+    <h2>브랜드는 원래 '낙인'이었다</h2>
+    <div class="dict">
+      <div class="word">브랜드 <small>brand · 명사</small></div>
+      <ol>
+        <li>'상표'와 같은 말. 자기 상품을 다른 상품과 구별하기 위한 이름이나 표지.<span class="src">국어사전</span></li>
+        <li>고대 노르드어 <i>brandr</i>(불, 태우다)에서 온 말. 가축에 불로 찍은 소유 표식.<span class="src">어원</span></li>
+        <li>한 판매자의 상품이나 서비스를 다른 판매자의 것과 구별되게 하는 이름, 용어, 디자인, 상징. 이후 사람들 마음속의 인식과 기대까지 포함하는 말로 넓어졌다.<span class="src">미국마케팅협회</span></li>
+      </ol>
+    </div>
+
+    <h3 style="margin-top:20px">브랜드는 네 번 자랐다</h3>
+    <p class="lead">브랜드가 답하는 질문이 바뀌어 왔습니다. 처음에는 '누구의 것인가'였고, 지금은 '무엇을 믿는가'입니다.</p>
+    <div class="evo">
+      <div><span class="n">1</span><b>표식</b><span class="ask">누구의 것인가?</span><p>가축에 찍은 낙인, 도공이 그릇 밑에 새긴 이름. 주인을 밝히는 표시였습니다.</p></div>
+      <div><span class="n">2</span><b>구별</b><span class="ask">무엇이 다른가?</span><p>시장에 비슷한 물건이 넘치자 이름과 로고가 '이것은 저것과 다르다'를 말하기 시작했습니다.</p></div>
+      <div><span class="n">3</span><b>약속</b><span class="ask">무엇을 기대할 수 있나?</span><p>언제 어디서 사도 같은 품질과 경험을 주겠다는 보증. 사람들은 이름을 믿고 고르게 됩니다.</p></div>
+      <div><span class="n">4</span><b>세계관</b><span class="ask">무엇을 믿는가?</span><p>제품을 넘어 가치와 삶의 방식을 함께 삽니다. 같은 스마트폰이라도 갤럭시와 애플은 서로 다른 세계관을 보여 줍니다.</p></div>
+    </div>
+
+    <h3 style="margin-top:20px">브랜드를 쌓는 다섯 층, Brand House</h3>
+    <p class="lead">브랜드 전략은 보통 집 모양으로 정리합니다. 위에서 아래로, 각 층이 하나의 질문에 답합니다. 워크숍에서 만들 나의 Brand House도 같은 구조입니다.</p>
+    <div class="layers">
+      <div class="layer"><span class="lname"><small>지붕</small>삶의 철학 · Vision</span><span class="lq">나는 어디로 가고, 어떤 세상을 그리는가?</span></div>
+      <div class="layer"><span class="lname"><small>1층</small>Purpose · 존재 이유</span><span class="lq">나는 왜 존재하는가? 무엇을 위해 이 일을 하는가?</span></div>
+      <div class="layer"><span class="lname"><small>기둥</small>Core Value · 핵심 가치</span><span class="lq">어떤 상황에서도 지키는 기준은 무엇인가?</span></div>
+      <div class="layer"><span class="lname"><small>2층</small>Promise · 약속</span><span class="lq">나를 만나는 사람들은 무엇을 기대할 수 있는가?</span></div>
+      <div class="layer"><span class="lname"><small>토대</small>Persona · 태도</span><span class="lq">나는 어떤 성격과 말투로 행동하는가?</span></div>
+    </div>
+
+    <h3 style="margin-top:20px">기업 브랜드를 사람에게 옮기면</h3>
+    <div class="map-wrap">
+      <table class="map">
+        <thead><tr><th scope="col">기업 브랜드</th><th scope="col">퍼스널 브랜드</th></tr></thead>
+        <tbody>
+          <tr><td>제품과 서비스</td><td>지금의 직업과 역할</td></tr>
+          <tr><td>이름과 로고</td><td>이름, 말투, 보이는 방식</td></tr>
+          <tr><td>브랜드 약속</td><td>내가 사람들에게 남기는 가치</td></tr>
+          <tr><td>고객 경험</td><td>사람들이 나와 함께 겪은 순간들</td></tr>
+          <tr><td>리브랜딩</td><td>인생의 다음 챕터</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="turn">사전 속 브랜드의 중심은 '남과의 구별'입니다. 퍼스널 브랜드는 남과의 비교가 아니라, 나의 본질에서 출발합니다.</p>
+  </section>
+
+  <section id="personal" class="stack">
+    <div class="eyebrow">02 · 연결하기</div>
+    <h2>직업은 제품이고, 퍼스널 브랜드는 세계관이다</h2>
+    <p class="lead">퍼스널 브랜드란 학력과 직함을 넘어, 지금 나의 고유한 본질을 삶의 여정 속에서 표현하고, 검증하고, 살아내는 과정이며, 그 결과 사람들이 나를 떠올릴 때 남는 가치입니다.</p>
+
+    <h3 style="margin-top:20px">본질은 네 가지 질문이 겹치는 곳에 있다</h3>
+    <div class="grid4">
+      <div class="tile"><span class="tag">Purpose</span><span class="k">존재 이유</span><span class="q">나는 왜 존재하는가? 무엇을 위해 사는가?</span></div>
+      <div class="tile"><span class="tag">자기류의 원석</span><span class="k">욕망과 사랑</span><span class="q">무엇을 좋아하고, 언제 가장 행복하고 의미를 느끼는가?</span></div>
+      <div class="tile"><span class="tag">Core Value</span><span class="k">믿음과 기준</span><span class="q">무엇을 믿고, 무엇을 선택하고 배제하는가?</span></div>
+      <div class="tile"><span class="tag">Persona</span><span class="k">방식과 태도</span><span class="q">어떻게 일하고, 관계 맺고, 어려움을 대하는가?</span></div>
+    </div>
+
+    <h3 style="margin-top:20px">브랜드는 세 개의 동사로 완성된다</h3>
+    <div class="verbs">
+      <div><b>표현한다</b><span class="q note">본질이 말, 선택, 일하는 방식, 보이는 방식으로 드러난다.</span></div>
+      <div><b>검증한다</b><span class="q note">일과 관계 속에서 시험받고, 결과로 증명되며 다듬어진다.</span></div>
+      <div><b>살아낸다</b><span class="q note">보여주기가 아니라 일상과 시련 속에서 그렇게 산다. 그 삶이 다시 본질을 진화시킨다.</span></div>
+    </div>
+    <p class="cycle">발견한다 → 표현한다 → 검증한다 → 살아낸다 → 다시 발견한다</p>
+
+    <div class="grid2" style="margin-top:20px">
+      <div class="stack" style="gap:10px">
+        <h3>본질은 고정되지 않는다</h3>
+        <p class="note" style="font-size:15px">좋아하는 것도, 본질도 삶과 함께 자랍니다. 중요한 것은 변하지 않는가가 아니라 지금의 나에게 current한가입니다. 이전 챕터는 버려지지 않고 다음 챕터의 재료가 됩니다.</p>
+        <ol class="checks note" style="font-size:15px">
+          <li>직함을 빼도 참인가?</li>
+          <li>지금의 나에게 current한가?</li>
+          <li>이전 챕터와 어우러지는가?</li>
+          <li>남과의 비교 없이 설명되는가?</li>
+          <li>행동으로 드러나고, 타인이 느끼는가?</li>
+        </ol>
+      </div>
+      <div class="stack" style="gap:10px">
+        <h3>퍼스널 브랜드가 아닌 것</h3>
+        <div class="notlist"><span>자기 PR</span><span>이미지 메이킹</span><span>팔로워 수</span><span>스펙과 경력 목록</span><span>직업 정체성</span><span>달라 보이려는 연출</span></div>
+        <p class="note" style="font-size:15px">이것들은 본질을 드러내는 수단은 될 수 있지만 브랜드 그 자체는 아닙니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="case" class="stack">
+    <div class="eyebrow">03 · 사례</div>
+    <h2>자기 본질로 살아온 사람들</h2>
+    <p class="lead">같은 틀(삶의 철학, Purpose, Core Value, Promise, Persona)로 읽은 네 사람의 브랜드입니다. 따라 할 정답이 아니라, 본질이 챕터마다 어떻게 표현되고 진화하는지 보여주는 예시입니다. 아래 이름을 눌러 바꿔 보세요.</p>
+    <div class="case-tabs" role="group" aria-label="사례 인물">
+      <button type="button" class="chip" data-case-tab="lee" aria-pressed="true">이영희 <small>경계를 넘다</small></button>
+      <button type="button" class="chip" data-case-tab="martha" aria-pressed="false">마사 스튜어트 <small>일상을 예술로</small></button>
+      <button type="button" class="chip" data-case-tab="gd" aria-pressed="false">G드래곤 <small>나를 넘어서다</small></button>
+      <button type="button" class="chip" data-case-tab="buffett" aria-pressed="false">워렌 버핏 <small>원칙을 지키다</small></button>
+    </div>
+
+    <div class="case-panel" data-case="lee">
+    <p class="case-intro">화장품에서 기술 회사로. 다른 세계에 들어가도 나를 버리지 않고, 그 세계에 없던 감성의 언어를 더했다.</p>
+    <div class="timeline"><div class="tl">
+      <div><span class="v">v1</span><b>전문성 확립</b><p>글로벌 뷰티 브랜드에서 소비자의 심리와 감성 미학을 읽는 마케터로 성장</p></div>
+      <div><span class="v">v2</span><b>경계의 파괴</b><p>화장품에서 기술 회사로. 기술의 언어를 사람의 언어로 번역</p></div>
+      <div><span class="v">v3</span><b>글로벌 브랜드 설계자</b><p>보이지 않는 감성으로 일하고, 집요함과 숫자로 증명</p></div>
+      <div><span class="v">v4</span><b>리더십의 도약</b><p>조직은 바꾸는 것이 아니라 움직이는 것</p></div>
+      <div><span class="v">v5 · 현재</span><b>삶의 주도적 창조자</b><p>"나는 아직도 나를 만들어 가는 중이다"</p></div>
+    </div></div>
+    <div class="house">
+      <div class="roof"><div class="lbl">삶의 철학 · Vision</div><div class="txt">나는 내가 주도하는 나의 우주 안에서, 내가 사랑하는 것들로, 끊임없이 나를 새롭게 창조하고, 물 흐르듯 나만의 자기류로 진화한다.</div></div>
+      <div class="floor"><div class="lbl">Brand Purpose · 존재 이유</div><div class="txt">나다운 삶의 미학 창조와 본질적 가치 이식</div></div>
+      <div class="pillars">
+        <div class="pillar"><b>우주적 자존감</b><p>비교로 나를 작게 만들지 않는다</p></div>
+        <div class="pillar"><b>감성과 이성</b><p>감성으로 기획하고 숫자로 증명한다</p></div>
+        <div class="pillar"><b>취향과 미학</b><p>좋아하는 것을 하찮게 여기지 않는다</p></div>
+        <div class="pillar"><b>스토이즘적 대범함</b><p>바꿀 수 있는 것에만 집중한다</p></div>
+        <div class="pillar"><b>경계를 넘는 재창조</b><p>언제나 다음 장면을 스스로 설계한다</p></div>
+      </div>
+      <div class="floor"><div class="lbl">Brand Promise · 세상과의 약속</div><div class="txt">스펙의 비교를 넘어, 각자가 자기 우주의 주인이 되도록 이끈다</div></div>
+      <div class="base"><div class="lbl">Brand Persona · 태도</div><div class="txt">주도적인 삶의 창조자</div><div class="kw"><span>개방적인</span><span>대담한</span><span>진솔한</span></div></div>
+    </div>
+    <p class="case-note">책 『자기류』의 저자 이영희가 직접 정리한 Personal Brand House입니다.</p>
+    </div>
+
+    <div class="case-panel" data-case="martha" hidden>
+    <p class="case-intro">모두가 하찮게 여기던 살림을, 배울 가치가 있는 기술이자 예술로 끌어올렸다. 추락 뒤에도 새 세대에게 자신을 다시 소개했다.</p>
+    <div class="timeline"><div class="tl">
+      <div><span class="v">1950~60년대</span><b>모델, 주식중개인</b><p>여성이 드물던 시절 월가의 주식중개인. 미술과 건축사를 공부한 감각</p></div>
+      <div><span class="v">1970년대</span><b>터키 힐과 케이터링</b><p>오래된 농가를 손수 고치고, 그 부엌에서 케이터링 사업을 시작</p></div>
+      <div><span class="v">1980~90년대</span><b>라이프스타일 제국</b><p>책, 잡지, TV로 살림을 브랜드로. 1999년 회사 상장으로 미국 최초의 자수성가 여성 억만장자</p></div>
+      <div><span class="v">2000년대</span><b>추락과 복귀</b><p>내부자 거래 사건으로 5개월 수감. 돌아와 다시 브랜드를 세움</p></div>
+      <div><span class="v">2010년대~현재</span><b>원조 인플루언서</b><p>80대에도 새 세대에게 자신을 다시 소개. "매일 새로운 것을 배운다"</p></div>
+    </div></div>
+    <div class="house">
+      <div class="roof"><div class="lbl">삶의 철학 · Vision</div><div class="txt">일상의 모든 것을 '좋은 것(Good Things)'으로 끌어올려, 누구나 아름답게 살 수 있게 한다.</div></div>
+      <div class="floor"><div class="lbl">Brand Purpose · 존재 이유</div><div class="txt">하찮게 여겨지던 살림을 배울 가치가 있는 기술이자 예술로 격상시킨다</div></div>
+      <div class="pillars">
+        <div class="pillar"><b>위계 없는 진지함</b><p>쿠키 굽기도 제국 경영만큼 진지하게</p></div>
+        <div class="pillar"><b>완벽주의</b><p>최선의 방법을 끝까지 찾는다</p></div>
+        <div class="pillar"><b>빈틈을 보는 눈</b><p>필요, 원함, 빈자리를 항상 생각한다</p></div>
+        <div class="pillar"><b>변화</b><p>변하기를 멈추면 끝이다</p></div>
+      </div>
+      <div class="floor"><div class="lbl">Brand Promise · 세상과의 약속</div><div class="txt">누구나 따라 할 수 있는 방법으로, 일상을 더 아름답고 유능하게 만들도록 가르친다</div></div>
+      <div class="base"><div class="lbl">Brand Persona · 태도</div><div class="txt">집요한 선생님</div><div class="kw"><span>완벽주의적인</span><span>실용적인</span><span>지치지 않는</span></div></div>
+    </div>
+    <div class="quotes">
+      <figure><p class="qt">"변하기를 끝내면, 당신도 끝난 것이다. 변화는 좋은 것이다. 매일 새로운 것을 배워라."</p><figcaption>스튜어트가 밝힌 삶의 모토 (번역)</figcaption></figure>
+      <figure><p class="qt">"쿠키를 굽는 일은 빅토리아 여왕이 제국을 다스리는 일과 같다. 그 일을 대하는 진지함에는 차이가 없다."</p><figcaption>마사 스튜어트 (번역)</figcaption></figure>
+      <figure><p class="qt">"나는 좋은 선생님이고, 선생님으로 기억되고 싶다."</p><figcaption>어떻게 기억되고 싶냐는 질문에 (번역)</figcaption></figure>
+    </div>
+    <p class="case-note">공개된 인터뷰와 보도를 바탕으로 자기류 워크숍이 해석한 예시입니다. 본인이 만든 공식 브랜드가 아닙니다.</p>
+    <ul class="src-list">
+      <li><a href="https://time.com/7097438/martha-stewart-netflix-documentary" rel="noopener" target="_blank">TIME, Martha Stewart Netflix documentary</a></li>
+      <li><a href="https://www.netflix.com/tudum/articles/martha-stewart-documentary-release-date-photos-news" rel="noopener" target="_blank">Netflix Tudum, Martha</a></li>
+      <li><a href="https://entertainment.inquirer.net/?p=343064" rel="noopener" target="_blank">Inquirer, Martha Stewart shares her secrets to success</a></li>
+      <li><a href="https://entrepreneur.com/leadership/10-martha-stewart-quotes-to-live-by/293453" rel="noopener" target="_blank">Entrepreneur, 10 Martha Stewart Quotes</a></li>
+      <li><a href="https://www.aol.com/martha-stewart-walked-generation-lifestyle-150030813.html" rel="noopener" target="_blank">CNN via AOL, Martha Stewart walked so a generation of influencers could run</a></li>
+    </ul>
+    </div>
+
+    <div class="case-panel" data-case="gd" hidden>
+    <p class="case-intro">음악, 패션, 미술로 형태를 바꾸며 진화했고, 긴 공백 뒤에는 '나 자신을 넘어서는 사람'으로 돌아왔다.</p>
+    <div class="timeline"><div class="tl">
+      <div><span class="v">~2006</span><b>긴 연습생 시절</b><p>11년의 연습생 생활을 거쳐 빅뱅으로 데뷔</p></div>
+      <div><span class="v">2006~2013</span><b>만드는 아이돌</b><p>직접 곡을 쓰고 프로듀싱하는 아티스트로. 2013년 정규 2집 『쿠데타』</p></div>
+      <div><span class="v">2015~</span><b>무대를 넘어서</b><p>패션 브랜드 피스마이너스원, 미술관 전시. 화려함 뒤의 양면성까지 표현</p></div>
+      <div><span class="v">2018~2024</span><b>긴 공백과 재정비</b><p>군 복무와 휴식, 소속사 이적. 평화를 위한 저스피스재단 설립</p></div>
+      <div><span class="v">2025~현재</span><b>위버멘쉬</b><p>11년 만의 정규 앨범과 17개 도시 월드투어. "나 자신을 넘어서고 싶다"</p></div>
+    </div></div>
+    <div class="house">
+      <div class="roof"><div class="lbl">삶의 철학 · Vision</div><div class="txt">어제의 나를 넘어서며, 국경과 언어를 넘는 음악으로 사람들에게 용기와 평화를 전한다.</div></div>
+      <div class="floor"><div class="lbl">Brand Purpose · 존재 이유</div><div class="txt">장르와 경계를 넘나드는 자기표현으로, 사람들이 각자의 방식으로 자유로워지게 한다</div></div>
+      <div class="pillars">
+        <div class="pillar"><b>자기 극복</b><p>운명을 개척해 나를 넘어선다</p></div>
+        <div class="pillar"><b>양면성의 인정</b><p>화려함 뒤의 공허함까지 드러낸다</p></div>
+        <div class="pillar"><b>경계 없는 창작</b><p>음악, 패션, 미술을 하나의 언어로</p></div>
+        <div class="pillar"><b>쉼과 균형</b><p>일과 삶을 켜고 끌 줄 안다</p></div>
+        <div class="pillar"><b>나눔과 평화</b><p>음악으로 용기와 평화를 전한다</p></div>
+      </div>
+      <div class="floor"><div class="lbl">Brand Promise · 세상과의 약속</div><div class="txt">무대 안팎에서 자신을 솔직하게 드러내, 다른 사람들도 자기 모습 그대로 설 용기를 얻게 한다</div></div>
+      <div class="base"><div class="lbl">Brand Persona · 태도</div><div class="txt">경계를 넘는 아티스트</div><div class="kw"><span>자유로운</span><span>대담한</span><span>단단해진</span></div></div>
+    </div>
+    <div class="quotes">
+      <figure><p class="qt">"운명을 개척해 나 자신을 넘어서고 싶다."</p><figcaption>정규 3집 『위버멘쉬』를 내며</figcaption></figure>
+      <figure><p class="qt">"쉬는 동안 일과 삶의 온오프가 가능해진 것 같다. 여유는 확실히 생겼고, 하루하루가 소중하다."</p><figcaption>MBC 「손석희의 질문들3」, 2025</figcaption></figure>
+      <figure><p class="qt">"모든 사람들이 양면성을 가지고 있다. 화려함 뒤의 허무함이나 공허함 같은 부분을 구현해냈다."</p><figcaption>전시 「피스마이너스원: 무대를 넘어서」, 2015</figcaption></figure>
+    </div>
+    <p class="case-note">공개된 인터뷰와 보도를 바탕으로 자기류 워크숍이 해석한 예시입니다. 본인이나 소속사가 만든 공식 브랜드가 아닙니다.</p>
+    <ul class="src-list">
+      <li><a href="https://v.daum.net/v/20250401093016648" rel="noopener" target="_blank">문화일보, 나를, 빅뱅을 넘어선다… '초인' 꿈꾸는 레전드</a></li>
+      <li><a href="https://enews.imbc.com/News/ViewAmp/483006" rel="noopener" target="_blank">iMBC, 손석희의 질문들3 지드래곤 편</a></li>
+      <li><a href="https://www.tenasia.co.kr/article/2015060846444" rel="noopener" target="_blank">텐아시아, 피스마이너스원 기자간담회</a></li>
+      <li><a href="https://isplus.com/article/view/isp202507290335" rel="noopener" target="_blank">일간스포츠, 저스피스재단</a></li>
+      <li><a href="https://www.koreaherald.com/article/10636758" rel="noopener" target="_blank">Korea Herald, 월드투어 마무리</a></li>
+    </ul>
+    </div>
+
+    <div class="case-panel" data-case="buffett" hidden>
+    <p class="case-intro">60년 넘게 같은 원칙으로 살았다. 진화가 매번 모습을 바꾸는 것만은 아니라는 것을, 그리고 직함을 내려놓는 법을 보여준다.</p>
+    <div class="timeline"><div class="tl">
+      <div><span class="v">어린 시절</span><b>오마하의 소년</b><p>아버지에게 '내면의 점수표'를 배움</p></div>
+      <div><span class="v">1965</span><b>버크셔 인수</b><p>망해 가던 섬유 회사를 사들여 평생의 무대로</p></div>
+      <div><span class="v">1977~</span><b>주주 서한</b><p>해마다 쉬운 말로 원칙과 실수를 함께 기록</p></div>
+      <div><span class="v">2010~</span><b>기빙 플레지</b><p>게이츠 부부와 함께 재산의 절반 이상을 기부하자는 약속을 만듦</p></div>
+      <div><span class="v">2026 · 현재</span><b>조용한 퇴장</b><p>2025년 말 CEO에서 물러나 후계자에게. "나는 조용해지려 한다. 어느 정도는."</p></div>
+    </div></div>
+    <div class="house">
+      <div class="roof"><div class="lbl">삶의 철학 · Vision</div><div class="txt">세상의 점수가 아니라, 내면의 점수표로 산다.</div></div>
+      <div class="floor"><div class="lbl">Brand Purpose · 존재 이유</div><div class="txt">단순하고 정직한 원칙으로 오래 가는 가치를 쌓고, 그 결실을 세상에 돌려준다</div></div>
+      <div class="pillars">
+        <div class="pillar"><b>내면의 점수표</b><p>남의 평가보다 스스로의 기준</p></div>
+        <div class="pillar"><b>정직과 평판</b><p>이익보다 평판을 먼저 지킨다</p></div>
+        <div class="pillar"><b>장기적 안목</b><p>멀리 보고, 오래 기다린다</p></div>
+        <div class="pillar"><b>단순함</b><p>아는 범위 안에서, 쉬운 말로</p></div>
+        <div class="pillar"><b>돌려줌</b><p>쌓은 것을 사회로 돌려보낸다</p></div>
+      </div>
+      <div class="floor"><div class="lbl">Brand Promise · 세상과의 약속</div><div class="txt">맡긴 돈과 믿음을 내 것처럼 다루고, 배운 것을 숨김없이 나눈다</div></div>
+      <div class="base"><div class="lbl">Brand Persona · 태도</div><div class="txt">오마하의 정직한 이야기꾼</div><div class="kw"><span>소박한</span><span>꾸준한</span><span>위트 있는</span></div></div>
+    </div>
+    <div class="quotes">
+      <figure><p class="qt">"사람이 어떻게 행동하느냐는 그가 내면의 점수표를 갖고 있느냐, 외부의 점수표를 갖고 있느냐의 문제다."</p><figcaption>워렌 버핏 (번역)</figcaption></figure>
+      <figure><p class="qt">"평판을 쌓는 데는 20년이 걸리지만, 무너뜨리는 데는 5분이면 충분하다."</p><figcaption>워렌 버핏 (번역)</figcaption></figure>
+      <figure><p class="qt">"완벽해질 수는 없지만, 언제나 더 나아질 수는 있다."</p><figcaption>2025년 추수감사절 편지 (번역)</figcaption></figure>
+    </div>
+    <p class="case-note">공개된 인터뷰와 보도를 바탕으로 자기류 워크숍이 해석한 예시입니다. 본인이 만든 공식 브랜드가 아닙니다.</p>
+    <ul class="src-list">
+      <li><a href="https://fs.blog/the-inner-scorecard" rel="noopener" target="_blank">Farnam Street, The Inner Scorecard</a></li>
+      <li><a href="https://www.cnbc.com/2019/05/10/billionaire-warren-buffett-use-this-simple-test-when-making-tough-decisions.html" rel="noopener" target="_blank">CNBC, Buffett's simple test for tough decisions</a></li>
+      <li><a href="https://www.business.rutgers.edu/sites/default/files/documents/warren-buffett-sf-chronicle-john-longo-may-4-2025.pdf" rel="noopener" target="_blank">Rutgers, Buffett's charitable gifts and inner scorecard</a></li>
+      <li><a href="https://www.aol.com/news/read-warren-buffetts-thanksgiving-shareholder-200757312.html" rel="noopener" target="_blank">Business Insider via AOL, Buffett's 2025 Thanksgiving letter</a></li>
+      <li><a href="https://finance.yahoo.com/news/warren-buffett-says-hell-keep-020302161.html" rel="noopener" target="_blank">Yahoo Finance, Buffett says he'll keep writing</a></li>
+    </ul>
+    </div>
+  </section>
+
+  <section id="workshop">
+    <div class="stack" style="margin-bottom:28px">
+      <div class="eyebrow">04 · 워크숍</div>
+      <h2>나의 자기류 찾기</h2>
+      <p class="lead">자기만의 고유한 욕망, 원하는 것을 알고, 본인의 방식으로 구체화하고 발전시켜 가치와 의미를 더하면, 본질과 태도가 묻어납니다. 다섯 단계로 따라가 보세요. 정답은 없고, 지금의 나에게 솔직한 답이면 충분합니다.</p>
+    </div>
+    <div id="importBanner" class="banner" hidden></div>
+    <div class="ctx">
+      <div class="row"><span>지금 여정은</span>
+        <button class="chip" type="button" data-ctx="stage" data-v="탐색기 (10~20대)">탐색기</button>
+        <button class="chip" type="button" data-ctx="stage" data-v="성장기 (30~40대)">성장기</button>
+        <button class="chip" type="button" data-ctx="stage" data-v="재창조기 (50대 이후)">재창조기</button>
+      </div>
+      <div class="row"><span>지금 역할은</span>
+        <button class="chip" type="button" data-ctx="role" data-v="학생">학생</button>
+        <button class="chip" type="button" data-ctx="role" data-v="직장인">직장인</button>
+        <button class="chip" type="button" data-ctx="role" data-v="리더·경영진">리더·경영진</button>
+        <button class="chip" type="button" data-ctx="role" data-v="전환기">전환기</button>
+      </div>
+      <p class="note">선택은 자유입니다. 브랜드를 나누는 기준이 아니라, 결과를 다듬을 때 참고하는 맥락입니다.</p>
+    </div>
+    <div class="ws">
+      <ol class="steps" id="steps"></ol>
+      <div class="panel" id="panel"></div>
+    </div>
+  </section>
+
+  <section id="result" class="stack">
+    <div class="resulthead">
+      <div class="stack" style="gap:8px">
+        <div class="eyebrow">05 · 결과</div>
+        <h2>나의 Personal Brand House<span class="ver" id="ver">v1.0</span></h2>
+      </div>
+      <span class="sample-tag" id="sampleTag">예시 · 가상의 인물</span>
+    </div>
+    <p class="lead" id="resultLead">워크숍을 마치면 이 자리에 나의 Brand House가 만들어집니다. 아래는 가상의 인물로 만든 예시입니다.</p>
+    <div id="myHouse"></div>
+    <h3 style="max-width:760px;margin:24px auto 0;width:100%">선언문</h3>
+    <div class="manifesto" id="manifesto" contenteditable="true" spellcheck="false"></div>
+    <div class="actions" style="max-width:760px;margin:8px auto 0;width:100%">
+      <button class="btn primary" id="dlBtn" type="button">파일로 내려받기</button>
+      <button class="btn" id="importBottom" type="button">이전 버전 불러오기</button>
+    </div>
+    <p class="status" id="dlStatus" style="max-width:760px;margin:0 auto;width:100%"></p>
+  </section>
+
+  <footer>책 『자기류』의 동반 실습 공간. 입력한 내용은 이 브라우저에만 임시로 남고, 내려받은 파일로 보관됩니다. 'AI로 정리하기'를 누를 때만 답변이 AI로 전송됩니다.</footer>
+</main>
+<input type="file" id="fileIn" accept=".html,.json" hidden>
+
+<script>
+const STEPS=[
+ {name:"원하는 것을 안다",why:"너 자신을 알라. 학력, 직함, 역할을 잠시 내려놓고, 내 안의 가장 근원적인 갈망을 이해하고 꺼내는 단계입니다. 단순한 생물적 욕망이 아니라, 타고난 내 가슴에서 시작된 갈망을 사회의 일원으로서 추구하는 소명, 기여하고 싶은 가치와 엮어냅니다. 욕구 피라미드의 가장 위, 사회적이고 정신적인 완성을 향하는 출발점입니다.",qs:[
+  ["q1","학력·직함·역할을 모두 내려놓으면, 내 가슴이 가장 근원적으로 갈망하는 것은 무엇인가요?","예: 사람들이 자기 안의 가능성을 알아보는 순간을 만들고 싶다"],
+  ["q2","애쓰지 않아도 몰입하고 잘하게 되는 것, 나의 타고난 재능은 무엇인가요?","예: 흩어진 생각을 한 장의 그림으로 정리해 사람들이 '아!' 하게 만드는 것"],
+  ["q11","그 갈망과 재능을 이어, 사회 속에서 맡고 싶은 역할과 사람들에게 남기고 싶은 영향은 무엇인가요?","예: 복잡한 것을 쉽게 풀어, 사람들이 스스로 생각하고 선택하도록 돕는 사람"]]},
+ {name:"좋아하는 것을 하찮게 여기지 않는다",why:"남들은 사소하다고 해도, 오래 붙잡아 온 것이 자기류의 원석입니다.",qs:[
+  ["q3","남들은 사소하다 해도 내가 오래 붙잡아 온 것은 무엇인가요?","예: 손글씨 노트, 공간의 빛, 사람들의 말투"],
+  ["q4","요즘 새로 끌리는 것, 그리고 이제는 덜 끌리는 것은?","좋아하는 것도 변합니다. 지금의 나에게 current한 것을 적어보세요."]]},
+ {name:"내 방식으로 구체화한다",why:"같은 일도 내가 하면 달라지는 지점, 그리고 나의 선택과 배제를 찾습니다.",qs:[
+  ["q5","같은 일을 해도 내가 하면 달라지는 지점은?","예: 회의가 끝나면 늘 누군가 내 정리본을 기다린다"],
+  ["q6","나는 무엇을 선택하고, 무엇을 내려놓는 사람인가요?","예: 빠른 답보다 맞는 질문을 택한다. 남의 평가에 쓰는 에너지는 내려놓는다"]]},
+ {name:"발전시켜 가치와 의미를 더한다",why:"말이 아니라 결과로, 그리고 숫자로는 보이지 않는 흔적으로 검증합니다.",qs:[
+  ["q7","내 방식이 결과로 증명된 순간 하나를 적어보세요.","예: 내가 다시 쓴 안내문 덕분에 문의가 절반으로 줄었다"],
+  ["q8","숫자로 보이지 않지만, 내가 사람들에게 남긴 것은?","예: 후배들이 '덕분에 내 생각을 말할 용기가 생겼다'고 했다"]]},
+ {name:"본질과 태도가 묻어난다",why:"다른 사람이 경험하는 나, 그리고 여정의 다음 장면을 그려봅니다.",qs:[
+  ["q9","나를 겪은 사람들은 나를 어떤 사람이라고 말하나요? 세 단어로.","예: 다정한, 집요한, 명료한"],
+  ["q10","지금 내 여정의 다음 장면은 무엇인가요?","예: 내가 배운 것을 글과 강의로 나누는 사람"]]}
+];
+const SAMPLE_ANSWERS={q1:"사람들이 자기 안의 가능성을 알아보는 순간을 만들고 싶다",q2:"흩어진 생각을 한 장의 그림으로 정리해 사람들이 '아!' 하게 만드는 것",q11:"복잡한 것을 쉽게 풀어, 사람들이 스스로 생각하고 선택하도록 돕는 사람",q3:"손글씨 노트, 공간의 빛, 사람들의 말투",q4:"요즘은 글쓰기와 걷기에 끌린다. 남에게 보여주기 위한 성과에는 덜 끌린다",q5:"회의가 끝나면 늘 누군가 내 정리본을 기다린다",q6:"빠른 답보다 맞는 질문을 택한다. 남의 평가에 쓰는 에너지는 내려놓는다",q7:"내가 다시 쓴 안내문 덕분에 고객 문의가 절반으로 줄었다",q8:"후배들이 '덕분에 내 생각을 말할 용기가 생겼다'고 했다",q9:"다정한, 집요한, 명료한",q10:"내가 배운 것을 글과 강의로 나누는 사람"};
+const SAMPLE_RESULT={
+ vision:"나는 복잡한 것을 사람의 언어로 풀어, 각자가 스스로 생각할 수 있게 돕는다.",
+ purpose:"흩어진 생각에 질서를 주어 사람들이 자기 목소리를 찾게 한다",
+ values:[{name:"명료함",desc:"빠른 답보다 맞는 질문으로 핵심을 드러낸다"},{name:"사소함의 미학",desc:"손글씨, 빛, 말투 같은 디테일을 끝까지 붙잡는다"},{name:"결과로 증명",desc:"정리한 것이 실제 변화로 이어지게 한다"},{name:"내려놓음",desc:"남의 평가 대신 바꿀 수 있는 것에 집중한다"}],
+ promise:"내 곁에 있는 사람이 자기 생각을 말할 용기를 얻는다",
+ persona:{name:"다정한 번역가",keywords:["다정한","집요한","명료한"]},
+ manifesto:"나는 아직 나를 만들어 가는 중입니다.\n직함이 아니라, 흩어진 생각에 질서를 주는 사람으로 나를 설명합니다.\n남들이 사소하다 한 것들 속에서 나의 기준을 찾았고,\n그 기준을 결과로 증명해 왔습니다.\n이제 나는 배운 것을 글과 말로 나누는 다음 장면으로 갑니다.\n다정하게, 집요하게, 명료하게. 지금의 나답게."
+};
+
+let state={answers:{},ctx:{stage:"",role:""},result:null,version:1,history:[]};
+let step=0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+try{const d=JSON.parse(localStorage.getItem("jagiyu-draft")||"null");if(d&&d.answers)state=Object.assign(state,d)}catch(e){}
+const saveDraft=()=>{try{localStorage.setItem("jagiyu-draft",JSON.stringify(state))}catch(e){}};
+
+/* ---------- 결과(Brand House) ---------- */
+function houseHTML(r,editable){
+  const ce=editable?' contenteditable="true" spellcheck="false"':'';
+  return `<div class="house">
+   <div class="roof"><div class="lbl">삶의 철학 · Vision</div><div class="txt" data-f="vision"${ce}>${esc(r.vision)}</div></div>
+   <div class="floor"><div class="lbl">Brand Purpose · 존재 이유</div><div class="txt" data-f="purpose"${ce}>${esc(r.purpose)}</div></div>
+   <div class="pillars">${r.values.map((v,i)=>`<div class="pillar"><b data-f="values.${i}.name"${ce}>${esc(v.name)}</b><p data-f="values.${i}.desc"${ce}>${esc(v.desc)}</p></div>`).join("")}</div>
+   <div class="floor"><div class="lbl">Brand Promise · 세상과의 약속</div><div class="txt" data-f="promise"${ce}>${esc(r.promise)}</div></div>
+   <div class="base"><div class="lbl">Brand Persona · 태도</div><div class="txt" data-f="persona.name"${ce}>${esc(r.persona.name)}</div>
+     <div class="kw">${r.persona.keywords.map((k,i)=>`<span data-f="persona.keywords.${i}"${ce}>${esc(k)}</span>`).join("")}</div></div>
+  </div>`;
+}
+function renderResult(){
+  const r=state.result||SAMPLE_RESULT, isSample=!state.result;
+  $("#myHouse").innerHTML=houseHTML(r,true);
+  $("#manifesto").textContent=r.manifesto;
+  $("#sampleTag").hidden=!isSample;
+  $("#ver").textContent=`v${state.version}.0`;
+  $("#resultLead").textContent=isSample
+   ?"워크숍을 마치면 이 자리에 나의 Brand House가 만들어집니다. 아래는 가상의 인물로 만든 예시입니다."
+   :"모든 문장은 클릭해서 직접 고칠 수 있습니다. 지금의 나에게 맞는지 소리 내어 읽어보세요.";
+}
+document.addEventListener("input",e=>{
+  const f=e.target.dataset&&e.target.dataset.f;
+  if(e.target.id==="manifesto"){if(!state.result)state.result=structuredClone(SAMPLE_RESULT);state.result.manifesto=e.target.innerText;saveDraft();return}
+  if(!f||!e.target.closest("#myHouse"))return;
+  if(!state.result)state.result=structuredClone(SAMPLE_RESULT);
+  const path=f.split(".");let o=state.result;
+  for(let i=0;i<path.length-1;i++)o=o[path[i]];
+  o[path.at(-1)]=e.target.innerText.trim();saveDraft();
+});
+
+/* ---------- 워크숍 ---------- */
+function renderSteps(){
+  $("#steps").innerHTML=STEPS.map((s,i)=>{
+    const done=s.qs.every(q=>(state.answers[q[0]]||"").trim());
+    return `<li><button type="button" class="${i===step?"on":""} ${done?"done":""}" data-step="${i}"><span class="snum">${i+1}단계</span><span class="sname">${s.name}</span></button></li>`}).join("");
+}
+function renderPanel(){
+  const s=STEPS[step], last=step===STEPS.length-1;
+  $("#panel").innerHTML=`<div class="stack" style="gap:6px"><span class="eyebrow">${step+1} / ${STEPS.length}</span><h3>${s.name}</h3><p class="why">${s.why}</p></div>
+   ${s.qs.map(([id,q,h])=>`<div class="field"><label for="${id}">${q}</label><textarea id="${id}" placeholder="${esc(h)}">${esc(state.answers[id]||"")}</textarea></div>`).join("")}
+   <div class="navrow">
+     <div class="actions"><button class="btn" type="button" id="prev" ${step===0?"disabled":""}>이전</button><button class="btn" type="button" id="fillSample">예시 답으로 채워보기</button></div>
+     ${last?`<div class="actions"><button class="btn" type="button" id="buildOwn">내 AI로 정리하기</button><button class="btn primary" type="button" id="build">AI로 정리하기</button></div>`:`<button class="btn primary" type="button" id="next">다음 단계</button>`}
+   </div>
+   ${last?`<p class="note">'AI로 정리하기'를 누르면 답변이 Google Gemini로 전송되며, 무료 서비스 특성상 Google의 서비스 개선에 쓰일 수 있습니다. 원하지 않으면 '내 AI로 정리하기'로 평소 쓰는 AI에서 정리할 수 있습니다.</p>`:""}
+   <p class="status" id="buildStatus" aria-live="polite"></p>
+   <div class="alt" id="alt" hidden></div>`;
+}
+function go(i){step=i;renderSteps();renderPanel();}
+function renderCtx(){document.querySelectorAll("[data-ctx]").forEach(b=>b.setAttribute("aria-pressed",String(state.ctx[b.dataset.ctx]===b.dataset.v)))}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.step){go(+b.dataset.step);return}
+  if(b.dataset.caseTab){
+    const k=b.dataset.caseTab;
+    document.querySelectorAll("[data-case-tab]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    document.querySelectorAll(".case-panel").forEach(p=>{p.hidden=p.dataset.case!==k});
+    return;
+  }
+  if(b.dataset.ctx){const k=b.dataset.ctx;state.ctx[k]=state.ctx[k]===b.dataset.v?"":b.dataset.v;saveDraft();renderCtx();return}
+  switch(b.id){
+    case "prev": if(step>0)go(step-1); break;
+    case "next": go(step+1);$("#workshop").scrollIntoView({behavior:"smooth"}); break;
+    case "fillSample": Object.assign(state.answers,SAMPLE_ANSWERS);saveDraft();renderSteps();renderPanel(); break;
+    case "build": build(); break;
+    case "buildOwn": if(enough())showPromptFlow("평소 쓰는 AI로 정리해 보세요."); break;
+    case "copyPrompt": copyPrompt(); break;
+    case "applyPasted": applyPasted(); break;
+    case "plainBuild": applyResult(fallbackBuild(state.answers),"답변을 그대로 엮었습니다. 문장을 직접 다듬어 보세요."); break;
+    case "dlBtn": download(); break;
+    case "importTop": case "importBottom": $("#fileIn").click(); break;
+  }
+});
+document.addEventListener("input",e=>{if(e.target.matches(".field textarea")){state.answers[e.target.id]=e.target.value;saveDraft();renderSteps()}});
+
+/* ---------- 정리하기 ---------- */
+const answerItems=()=>STEPS.flatMap(s=>s.qs).map(([id,q])=>({q,a:(state.answers[id]||"").trim().slice(0,800)}));
+function enough(){
+  const filled=Object.values(state.answers).filter(v=>(v||"").trim()).length;
+  if(filled<5){$("#buildStatus").textContent=`아직 ${filled}개만 답했습니다. 다섯 개 이상 답하면 더 나다운 결과가 나옵니다.`;return false}
+  return true;
+}
+function validHouse(r){
+  return r&&typeof r.vision==="string"&&Array.isArray(r.values)&&r.values.length&&r.persona&&typeof r.manifesto==="string";
+}
+function normalize(r){
+  const s=v=>String(v??"").slice(0,400);
+  return{vision:s(r.vision),purpose:s(r.purpose),
+    values:r.values.slice(0,6).map(v=>({name:s(v&&v.name),desc:s(v&&v.desc)})),
+    promise:s(r.promise),
+    persona:{name:s(r.persona.name),keywords:(Array.isArray(r.persona.keywords)?r.persona.keywords:[]).slice(0,5).map(s)},
+    manifesto:String(r.manifesto??"").slice(0,2000)};
+}
+function applyResult(r,msg){
+  state.result=normalize(r);saveDraft();renderResult();
+  $("#buildStatus").textContent=msg;
+  $("#result").scrollIntoView({behavior:"smooth"});
+}
+let busy=false;
+async function build(){
+  if(busy||!enough())return;
+  busy=true;const btn=$("#build");btn.disabled=true;
+  const st=$("#buildStatus");st.textContent="답변을 읽고 나의 Brand House를 짓는 중입니다…";
+  try{
+    const res=await fetch("/api/brand",{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({items:answerItems(),ctx:state.ctx,prev:state.history.at(-1)||null})});
+    const j=await res.json().catch(()=>({}));
+    if(res.ok&&j.ok&&validHouse(j.house)){applyResult(j.house,"완성되었습니다. 아래에서 다듬어 보세요.")}
+    else{
+      const why={limit:"오늘 이 기기에서 쓸 수 있는 AI 정리 횟수를 모두 썼습니다.",quota:"지금 AI 정리 요청이 많아 잠시 쉬고 있습니다.",bad_input:"답변을 읽지 못했습니다. 내용을 확인해 주세요."}[j.reason]||"지금은 AI 정리를 쓸 수 없습니다.";
+      showPromptFlow(why);
+    }
+  }catch(err){showPromptFlow("AI 정리에 연결하지 못했습니다.")}
+  finally{busy=false;if($("#build"))$("#build").disabled=false}
+}
+function buildPrompt(){
+  const prev=state.history.length?`\n이전 버전(v${state.version-1}.0)의 Brand House: ${JSON.stringify(state.history.at(-1))}\n이전 버전과 어우러지되, 지금의 답변 기준으로 더 이상 current하지 않은 것은 바꾸세요.\n`:"";
+  return `당신은 퍼스널 브랜드 코치입니다. 아래 워크숍 답변으로 한 사람의 Personal Brand House를 한국어로 작성하세요.
+원칙: 퍼스널 브랜드는 직업이나 직함이 아니라, 지금 이 사람의 고유한 본질을 삶의 여정 속에서 표현하고 검증하고 살아낸 결과 사람들에게 남는 가치다. 직함, 회사명, 스펙을 쓰지 말 것. 남과의 비교 표현을 쓰지 말 것. 답변에 없는 사실을 지어내지 말고, 가능한 한 본인의 단어를 살릴 것. 과장된 수사 대신 담백하고 단단한 문장. vision과 purpose는 근원적 갈망과 타고난 재능을, 이 사람이 사회 속에서 맡고 싶은 역할과 남기고 싶은 영향으로 엮어서 쓸 것.
+맥락(참고만): 여정 단계=${state.ctx.stage||"미선택"}, 역할=${state.ctx.role||"미선택"}
+${prev}
+답변:
+${answerItems().map(x=>`- ${x.q}\n  ${x.a||"(무응답)"}`).join("\n")}
+
+아래 형식의 JSON만 출력하세요. 다른 말은 붙이지 마세요.
+{"vision":"삶의 철학 한 문장(나는 ~로 시작)","purpose":"존재 이유 한 구절","values":[{"name":"2~6자 핵심 가치","desc":"한 줄 설명"}],"promise":"세상과 주변 사람에게 하는 약속 한 문장","persona":{"name":"이 사람을 부르는 짧은 이름(예: 다정한 번역가)","keywords":["태도 형용사 3개"]},"manifesto":"6~9줄 선언문, 줄바꿈은 \\n, 첫 줄은 '나는 아직 나를 만들어 가는 중입니다.'"}
+values는 3~5개로 쓰세요.`;
+}
+function showPromptFlow(reason){
+  const alt=$("#alt");if(!alt)return;
+  $("#buildStatus").textContent=reason;
+  alt.hidden=false;
+  alt.innerHTML=`<h3>내 AI로 정리하기</h3>
+   <ol><li>아래 '프롬프트 복사'를 누릅니다.</li><li>평소 쓰는 AI(Claude, ChatGPT, Gemini 등)에 붙여넣고 보냅니다.</li><li>AI가 돌려준 답을 통째로 복사해 아래 칸에 붙여넣고 '결과 적용하기'를 누릅니다.</li></ol>
+   <textarea id="promptBox" readonly aria-label="복사할 프롬프트"></textarea>
+   <div class="actions"><button class="btn" type="button" id="copyPrompt">프롬프트 복사</button><button class="btn" type="button" id="plainBuild">AI 없이 답변 그대로 엮기</button></div>
+   <label for="pasteBox" style="font-weight:600">AI가 돌려준 답</label>
+   <textarea id="pasteBox" placeholder='{"vision": ... } 로 시작하는 답을 붙여넣으세요'></textarea>
+   <div class="actions"><button class="btn primary" type="button" id="applyPasted">결과 적용하기</button></div>
+   <p class="status" id="altStatus" aria-live="polite"></p>`;
+  $("#promptBox").value=buildPrompt();
+  alt.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+async function copyPrompt(){
+  const box=$("#promptBox"),st=$("#altStatus");
+  try{await navigator.clipboard.writeText(box.value);st.textContent="복사했습니다. AI에 붙여넣어 보내세요."}
+  catch(e){box.focus();box.select();st.textContent="자동 복사가 막혀 있어 내용을 선택해 두었습니다. Ctrl+C(맥은 ⌘+C)로 복사하세요."}
+}
+function applyPasted(){
+  const t=$("#pasteBox").value,st=$("#altStatus");
+  const i=t.indexOf("{"),j=t.lastIndexOf("}");
+  try{
+    if(i<0||j<=i)throw 0;
+    const r=JSON.parse(t.slice(i,j+1));
+    if(!validHouse(r))throw 0;
+    applyResult(r,"적용했습니다. 아래에서 다듬어 보세요.");
+  }catch(e){st.textContent="결과를 읽지 못했습니다. AI가 돌려준 답 전체를 그대로 붙여넣어 주세요."}
+}
+function fallbackBuild(a){
+  const words=(a.q9||"").split(/[,·\/\s]+/).filter(Boolean).slice(0,3);
+  const vals=[a.q6,a.q5,a.q3].filter(Boolean).map((t,i)=>({name:["나의 기준","나의 방식","나의 원석"][i],desc:t}));
+  return{vision:a.q11?`나는 ${a.q11}.`:"나는 지금의 나답게, 계속 나를 만들어 간다.",
+   purpose:a.q1||"",values:vals.length?vals:[{name:"",desc:""}],promise:a.q8||a.q7||"",
+   persona:{name:"",keywords:words.length?words:[""]},
+   manifesto:["나는 아직 나를 만들어 가는 중입니다.",a.q1&&`내 가슴이 가장 깊이 원하는 것은 이것입니다. ${a.q1}`,a.q2&&`나의 타고난 재능은 ${a.q2}.`,a.q3&&`남들이 사소하다 한 ${a.q3}에서 나의 기준을 찾았습니다.`,a.q7&&`그 기준은 이렇게 증명되었습니다. ${a.q7}`,a.q10&&`다음 장면은 ${a.q10}.`,"지금의 나답게, 앞으로."].filter(Boolean).join("\n")};
+}
+
+/* ---------- 내려받기 / 불러오기 ---------- */
+function exportHTML(){
+  const r=state.result,d=new Date().toISOString().slice(0,10);
+  const data=JSON.stringify({app:"jagiyu",savedAt:d,...state}).replace(/</g,"\\u003c");
+  const css=`body{font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#1B1F3A;background:#F5F6FA;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.7}h1{font-family:Georgia,serif}.roof{background:#3B3DC8;color:#fff;padding:40px 28px 22px;text-align:center;clip-path:polygon(50% 0,100% 34%,100% 100%,0 100%,0 34%);font-size:19px;font-weight:600}.box{background:#fff;border:1px solid #DDE0EB;border-radius:6px;padding:16px 20px;margin-top:10px}.l{font-size:12px;letter-spacing:.1em;color:#3B3DC8;font-weight:700}.p{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}.p div{background:#fff;border:1px solid #DDE0EB;border-radius:6px;padding:12px}.m{white-space:pre-line;border-left:3px solid #B8862A;background:#fff;padding:20px 24px;margin-top:28px;font-size:17px;line-height:2}small{color:#5A6080}`;
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나의 Brand House v${state.version}.0</title><style>${css}</style></head><body>
+<small>자기류 워크숍 · ${d}</small><h1>나의 Personal Brand House v${state.version}.0</h1>
+<div class="roof"><div class="l" style="color:#fff;opacity:.8">삶의 철학</div>${esc(r.vision)}</div>
+<div class="box"><div class="l">BRAND PURPOSE</div>${esc(r.purpose)}</div>
+<div class="p">${r.values.map(v=>`<div><b>${esc(v.name)}</b><br><small>${esc(v.desc)}</small></div>`).join("")}</div>
+<div class="box"><div class="l">BRAND PROMISE</div>${esc(r.promise)}</div>
+<div class="box"><div class="l">BRAND PERSONA</div><b>${esc(r.persona.name)}</b><br>${r.persona.keywords.map(esc).join(" · ")}</div>
+<div class="m">${esc(r.manifesto)}</div>
+<p><small>이 파일을 보관해 두세요. 다음에 자기류 워크숍에서 '이전 버전 불러오기'로 열면 이어서 v${state.version+1}.0을 만들 수 있습니다.</small></p>
+<script type="application/json" id="jagiyu-data">${data}<\/script></body></html>`;
+}
+function download(){
+  const st=$("#dlStatus");
+  if(!state.result){st.textContent="워크숍을 마치고 나의 Brand House를 만든 뒤 내려받을 수 있습니다.";return}
+  const url=URL.createObjectURL(new Blob([exportHTML()],{type:"text/html;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download=`나의-Brand-House-v${state.version}.0.html`;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  st.textContent="내려받았습니다. 브라우저에서 열어 볼 수 있고, 다음에 다시 불러올 수 있습니다.";
+}
+$("#fileIn").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;e.target.value="";
+  try{
+    const t=await f.text();
+    const m=t.match(/<script type="application\/json" id="jagiyu-data">([\s\S]*?)<\/script>/);
+    const d=JSON.parse(m?m[1]:t);
+    if(d.app!=="jagiyu"||!validHouse(d.result))throw 0;
+    state={answers:d.answers||{},ctx:d.ctx||{stage:"",role:""},result:normalize(d.result),version:(d.version||1)+1,history:[...(d.history||[]),d.result].slice(-5)};
+    saveDraft();renderCtx();go(0);renderResult();
+    const b=$("#importBanner");b.hidden=false;
+    b.textContent=`v${d.version||1}.0 (${d.savedAt||"날짜 미상"})을 불러왔습니다. 지난 답변이 채워져 있습니다. 지금의 나에게 더 이상 current하지 않은 것을 고치고, 새로 생긴 것을 더해 v${state.version}.0을 만들어 보세요.`;
+    $("#workshop").scrollIntoView({behavior:"smooth"});
+  }catch(err){$("#dlStatus").textContent="자기류 워크숍에서 내려받은 파일만 불러올 수 있습니다.";$("#result").scrollIntoView({behavior:"smooth"})}
+});
+
+renderCtx();go(0);renderResult();
+</script>
+</body>
+</html>
